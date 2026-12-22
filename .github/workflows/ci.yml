@@ -5,10 +5,13 @@ on: [push, pull_request]
 
 jobs:
   ci:
-    uses: catalyst/catalyst-moodle-workflows/.github/workflows/ci.yml@main
-    # secrets:
-      # Required if you plan to publish (uncomment the below)
-      # moodle_org_token: ${{ secrets.MOODLE_ORG_TOKEN }}
+    # Needed to create the GitHub release.
+    permissions:
+      contents: write
+    uses: catalyst/catalyst-moodle-workflows/.github/workflows/ci.yml@composer-first
+    secrets: inherit
     with:
+      internal_workflow_branch: composer-first
       disable_behat: true
       disable_grunt: true
+      composer_source: true
