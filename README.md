@@ -4,6 +4,10 @@
 
 # Custom activity content types for Moodle
 
+> **Installation:** Use Composer or a built plugin ZIP artifact. A Git checkout or GitHub source ZIP is not a
+> ready-to-install package: it needs Composer dependencies and a generated `version.php`. See
+> [Installation](#installation) for details.
+
 An activity module for managing custom defined content types which are 'first class' concepts in Moodle. This is to enable course author to think in proper concepts that matter to them and not worry about the rendering of each content type which will be defined centrally.
 
 ## Branches ##
@@ -20,20 +24,27 @@ The following maps the plugin version to use depending on your Moodle version.
 Step 1: Install the activity module
 -----------------------------------
 
-Using git submodule:
-```
-git submodule add -b MOODLE_401_STABLE git@github.com:catalyst/moodle-mod_cms.git mod/cms
-```
+Install either:
 
-Or you can download as a zip from github
+- The Composer release, using your Moodle project's Composer setup and the package
+  `catalyst/moodle-mod_cms`. Configure a Composer repository that provides the built `composer-release`
+  artifact; the package is not currently available from the default Packagist repository.
+- The built `moodle-plugin.zip` artifact from a successful release workflow or a
+  [GitHub release](https://github.com/catalyst/moodle-mod_cms/releases). Install the ZIP through Moodle
+  or extract it into your Moodle installation's `mod/cms` directory. Do not use GitHub's automatically
+  generated source ZIP: it does not include the built dependencies or `version.php`.
 
-https://github.com/catalyst/moodle-mod_cms/archive/refs/heads/main.zip
+Direct Git checkouts are possible, but are not ready to install. They need Composer dependencies in
+`vendor/` **and** a generated `version.php`; running `composer install` alone does not generate the latter.
+To build a checkout, use the `composerfirst` branch of the
+[Catalyst fork of moodle-plugin-ci](https://github.com/catalyst/moodle-plugin-ci/tree/composerfirst),
+which provides `composer-build`, and run
+`moodle-plugin-ci composer-build --vendor /path/to/mod/cms`. This modifies the checkout's
+`composer.json` and generates `version.php`, `vendor/`, `composer.lock`, and `thirdpartylibs.xml`;
+build a copy if you need to keep your Git working tree unchanged.
 
-Extract this into /path/to/moodle/mod/cms
-
-Then run the Moodle upgrade as normal.
-
-https://docs.moodle.org/en/Installing_plugins
+Then run the Moodle upgrade as normal. See the
+[Moodle plugin installation documentation](https://docs.moodle.org/en/Installing_plugins).
 
 Step 2: Create a new content type
 -----------------------------------
