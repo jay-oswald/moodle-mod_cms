@@ -31,15 +31,13 @@ Choose one of these methods:
    composer require catalyst-it/moodle-mod_cms
    ```
 
-   Configure a Composer repository containing the package if it is not available on Packagist.
-
 2. **ZIP:** Download the plugin ZIP from a [GitHub release](https://github.com/catalyst/moodle-mod_cms/releases),
-   the Moodle Marketplace, or CAMP. Install it through Moodle or extract it into Moodle's `mod/cms`
-   directory (`public/mod/cms` in Moodle 5.3). Use the packaged plugin ZIP, not GitHub's automatically
+   the Moodle Marketplace, or CAMP. Install it through Moodle or extract it into Moodle's `public/mod/cms`
+   directory. Use the packaged plugin ZIP, not GitHub's automatically
    generated source ZIP.
 
-3. **Git:** Clone the appropriate branch into Moodle's `mod/cms` directory (`public/mod/cms` in
-   Moodle 5.3). From the plugin directory, install its dependencies using a temporary manifest.
+3. **Git:** Clone the appropriate branch into Moodle's `public/mod/cms` directory. From the plugin
+   directory, install its dependencies using a temporary manifest.
    First ensure that `composer.local.json` and `composer.local.lock` do not already exist:
 
    ```sh
