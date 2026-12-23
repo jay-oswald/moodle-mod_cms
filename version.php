@@ -25,8 +25,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2026122309.07;
-$plugin->release = 2026122309.07;
+$plugin->version = 2026122309.09;
+$plugin->release = 2026122309.09;
 $plugin->requires = 2026081800;
 $plugin->supported = [503, 503];
 $plugin->component = 'mod_cms';
