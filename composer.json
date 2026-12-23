@@ -1,6 +1,6 @@
 {
-    "name": "catalyst/moodle-mod_cms",
-    "version": "20261223.9.5",
+    "name": "catalyst-it/moodle-mod_cms",
+    "version": "20261223.9.7",
     "authors": [
         {
             "name": "Marcus Boon",
@@ -23,5 +23,8 @@
         "php": ">=8.3",
         "symfony/yaml": "^7.4",
         "moodle/lms": ">= 5.3 <= 5.3"
+    },
+    "provide": {
+        "moodle-plugin/mod_cms": "20261223.9.7"
     }
 }
