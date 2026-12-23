@@ -4,9 +4,8 @@
 
 # Custom activity content types for Moodle
 
-> **Installation:** Use Composer or a built plugin ZIP artifact. A Git checkout or GitHub source ZIP is not a
-> ready-to-install package: it needs Composer dependencies and a generated `version.php`. See
-> [Installation](#installation) for details.
+> **Installation:** Install with Composer, a release ZIP, or Git. Git checkouts also require Composer
+> dependencies. See [Installation](#installation) for details.
 
 An activity module for managing custom defined content types which are 'first class' concepts in Moodle. This is to enable course author to think in proper concepts that matter to them and not worry about the rendering of each content type which will be defined centrally.
 
@@ -24,24 +23,36 @@ The following maps the plugin version to use depending on your Moodle version.
 Step 1: Install the activity module
 -----------------------------------
 
-Install either:
+Choose one of these methods:
 
-- The Composer release, using your Moodle project's Composer setup and the package
-  `catalyst/moodle-mod_cms`. Configure a Composer repository that provides the built `composer-release`
-  artifact; the package is not currently available from the default Packagist repository.
-- The built `moodle-plugin.zip` artifact from a successful release workflow or a
-  [GitHub release](https://github.com/catalyst/moodle-mod_cms/releases). Install the ZIP through Moodle
-  or extract it into your Moodle installation's `mod/cms` directory. Do not use GitHub's automatically
-  generated source ZIP: it does not include the built dependencies or `version.php`.
+1. **Composer:** From your Composer-managed Moodle project, run:
 
-Direct Git checkouts are possible, but are not ready to install. They need Composer dependencies in
-`vendor/` **and** a generated `version.php`; running `composer install` alone does not generate the latter.
-To build a checkout, use the `composerfirst` branch of the
-[Catalyst fork of moodle-plugin-ci](https://github.com/catalyst/moodle-plugin-ci/tree/composerfirst),
-which provides `composer-build`, and run
-`moodle-plugin-ci composer-build --vendor /path/to/mod/cms`. This modifies the checkout's
-`composer.json` and generates `version.php`, `vendor/`, `composer.lock`, and `thirdpartylibs.xml`;
-build a copy if you need to keep your Git working tree unchanged.
+   ```sh
+   composer require catalyst-it/moodle-mod_cms
+   ```
+
+   Configure a Composer repository containing the package if it is not available on Packagist.
+
+2. **ZIP:** Download the plugin ZIP from a [GitHub release](https://github.com/catalyst/moodle-mod_cms/releases),
+   the Moodle Marketplace, or CAMP. Install it through Moodle or extract it into Moodle's `mod/cms`
+   directory (`public/mod/cms` in Moodle 5.3). Use the packaged plugin ZIP, not GitHub's automatically
+   generated source ZIP.
+
+3. **Git:** Clone the appropriate branch into Moodle's `mod/cms` directory (`public/mod/cms` in
+   Moodle 5.3). From the plugin directory, install its dependencies using a temporary manifest.
+   First ensure that `composer.local.json` and `composer.local.lock` do not already exist:
+
+   ```sh
+   cp composer.json composer.local.json &&
+   cp composer.lock composer.local.lock &&
+   COMPOSER=composer.local.json composer remove moodle/lms --no-update --no-interaction &&
+   COMPOSER=composer.local.json composer install --no-dev --no-interaction &&
+   rm composer.local.json composer.local.lock
+   ```
+
+   This bypasses the Moodle requirement only for the local dependency installation; the original
+   `composer.json` and `composer.lock` remain unchanged. If a command fails, remove the temporary files
+   before retrying.
 
 Then run the Moodle upgrade as normal. See the
 [Moodle plugin installation documentation](https://docs.moodle.org/en/Installing_plugins).
