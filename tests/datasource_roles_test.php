@@ -259,6 +259,17 @@ final class datasource_roles_test extends \advanced_testcase {
     }
 
     /**
+     * Gets the expected profile URL for a user.
+     *
+     * @param \stdClass $user
+     * @param int $courseid
+     * @return string
+     */
+    protected function get_profile_url(\stdClass $user, int $courseid): string {
+        return (new \moodle_url('/user/view.php', ['id' => $user->id, 'course' => $courseid]))->out(false);
+    }
+
+    /**
      * Gets the expected data that shoudl be returned by get_data().
      *
      * @param string $duplicates
@@ -286,7 +297,7 @@ final class datasource_roles_test extends \advanced_testcase {
                             'description' => '',
                             'profileimageurlsmall' => $this->get_avatar_url($users['marysue']),
                             'profileimageurl' => $this->get_avatar_url($users['marysue'], 1),
-                            'profileurl' => (new \moodle_url('/user/view.php', ['id' => $users['marysue']->id, 'course' => $courseid]))->out(false),
+                            'profileurl' => $this->get_profile_url($users['marysue'], $courseid),
                             'roles' => ['teacher', 'student'],
                         ],
                     ],
@@ -307,7 +318,7 @@ final class datasource_roles_test extends \advanced_testcase {
                             'description' => '',
                             'profileimageurlsmall' => $this->get_avatar_url($users['marysue']),
                             'profileimageurl' => $this->get_avatar_url($users['marysue'], 1),
-                            'profileurl' => (new \moodle_url('/user/view.php', ['id' => $users['marysue']->id, 'course' => $courseid]))->out(false),
+                            'profileurl' => $this->get_profile_url($users['marysue'], $courseid),
                             'roles' => ['teacher', 'student'],
                         ],
                         (object) [
@@ -322,7 +333,7 @@ final class datasource_roles_test extends \advanced_testcase {
                             'description' => '',
                             'profileimageurlsmall' => $this->get_avatar_url($users['garydue']),
                             'profileimageurl' => $this->get_avatar_url($users['garydue'], 1),
-                            'profileurl' => (new \moodle_url('/user/view.php', ['id' => $users['garydue']->id, 'course' => $courseid]))->out(false),
+                            'profileurl' => $this->get_profile_url($users['garydue'], $courseid),
                             'roles' => ['student'],
                         ],
                     ],
