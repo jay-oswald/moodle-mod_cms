@@ -1,6 +1,6 @@
 {
-    "name": "catalyst/moodle-mod_cms",
-    "version": "20261223.9.5",
+    "name": "catalyst-it/moodle-mod_cms",
+    "version": "20261223.9.6",
     "authors": [
         {
             "name": "Marcus Boon",
